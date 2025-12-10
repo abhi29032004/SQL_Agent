@@ -1,0 +1,10 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+pydantic==2.5.3
+httpx==0.26.0
+sqlglot==20.11.0
+python-dotenv==1.0.0
+langchain-core>=0.1.25,<0.2.0
+langchain>=0.1.4
+langgraph==0.0.26
+psycopg2-binary>=2.9.0

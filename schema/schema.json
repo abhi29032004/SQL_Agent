@@ -1,0 +1,69 @@
+{
+  "database": "ecommerce",
+  "tables": [
+    {
+      "name": "customers",
+      "columns": [
+        {"name": "customer_id", "type": "INTEGER", "primary_key": true},
+        {"name": "customer_name", "type": "VARCHAR(255)"},
+        {"name": "email", "type": "VARCHAR(255)"},
+        {"name": "created_at", "type": "TIMESTAMP"}
+      ]
+    },
+    {
+      "name": "orders",
+      "columns": [
+        {"name": "order_id", "type": "INTEGER", "primary_key": true},
+        {"name": "customer_id", "type": "INTEGER", "foreign_key": "customers.customer_id"},
+        {"name": "order_date", "type": "TIMESTAMP"},
+        {"name": "total_amount", "type": "DECIMAL(10,2)"},
+        {"name": "status", "type": "VARCHAR(50)"}
+      ]
+    },
+    {
+      "name": "order_items",
+      "columns": [
+        {"name": "item_id", "type": "INTEGER", "primary_key": true},
+        {"name": "order_id", "type": "INTEGER", "foreign_key": "orders.order_id"},
+        {"name": "product_id", "type": "INTEGER", "foreign_key": "products.product_id"},
+        {"name": "quantity", "type": "INTEGER"},
+        {"name": "price", "type": "DECIMAL(10,2)"}
+      ]
+    },
+    {
+      "name": "products",
+      "columns": [
+        {"name": "product_id", "type": "INTEGER", "primary_key": true},
+        {"name": "product_name", "type": "VARCHAR(255)"},
+        {"name": "category", "type": "VARCHAR(100)"},
+        {"name": "price", "type": "DECIMAL(10,2)"},
+        {"name": "stock", "type": "INTEGER"}
+      ]
+    },
+    {
+      "name": "categories",
+      "columns": [
+        {"name": "category_id", "type": "INTEGER", "primary_key": true},
+        {"name": "category_name", "type": "VARCHAR(100)"},
+        {"name": "description", "type": "TEXT"}
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "orders.customer_id",
+      "to": "customers.customer_id",
+      "type": "many-to-one"
+    },
+    {
+      "from": "order_items.order_id",
+      "to": "orders.order_id",
+      "type": "many-to-one"
+    },
+    {
+      "from": "order_items.product_id",
+      "to": "products.product_id",
+      "type": "many-to-one"
+    }
+  ]
+}
