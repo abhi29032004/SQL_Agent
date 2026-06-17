@@ -7,6 +7,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
+- [Demo](#demo)
 - [Architecture](#architecture)
 - [Agent Pipeline](#agent-pipeline)
 - [Features](#features)
@@ -30,6 +31,24 @@
 NL-to-SQL Agent is an agentic workflow that accepts a plain-English question about your data and returns the correct SQL query — along with the query results. The system understands intent, introspects the live database schema, generates SQL with a fine-tuned LLM, validates the output, and executes it, all without requiring users to know SQL.
 
 It exposes a FastAPI backend that integrates natively with [Langflow](https://github.com/langflow-ai/langflow) through custom drag-and-drop components, enabling visual workflow construction for non-technical users.
+
+---
+
+## Demo
+
+The screenshots below show the SQL Agent running inside a Langflow workflow, converting natural language questions into SQL and executing them against a live database via MCP.
+
+**Aggregation query — monthly sales grouped by month:**
+
+![Monthly sales aggregation query](assets/demo-monthly-sales.png)
+
+**Simple retrieval — selecting all orders:**
+
+![Select all orders query](assets/demo-select-orders.png)
+
+**Filtered query — products with zero stock:**
+
+![Out-of-stock products query](assets/demo-out-of-stock.png)
 
 ---
 
