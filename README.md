@@ -50,6 +50,10 @@ The screenshots below show the SQL Agent running inside a Langflow workflow, con
 
 ![Out-of-stock products query](assets/demo-out-of-stock.png)
 
+**REST API via PowerShell — complex JOIN query with results:**
+
+![PowerShell API demo showing JOIN query and tabular results](assets/demo-api-powershell.png)
+
 ---
 
 ## Architecture
